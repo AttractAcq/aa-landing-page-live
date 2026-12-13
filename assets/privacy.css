@@ -1,0 +1,19 @@
+#aa-choice{position:fixed;inset:auto 12px 12px auto;z-index:2147483646;max-width:min(390px,calc(100vw - 24px));max-height:85vh;overflow:auto;box-sizing:border-box;border:1px solid #5e6e64;background:#10271f;color:#f5f4ea;border-radius:14px;padding:18px;font:15px/1.45 Arial,sans-serif;box-shadow:0 8px 36px #0002}
+#aa-choice p{font:inherit;margin:0 0 14px;color:inherit}
+#aa-choice a,[data-aa-settings]{text-decoration:underline;color:inherit;text-underline-offset:3px}
+[data-aa-settings]{background:none;border:none;padding:0;min-height:44px;font:inherit;cursor:pointer}
+#aa-choice div{display:flex;gap:8px;flex-wrap:wrap}
+#aa-choice button{flex:1 0 auto;min-height:44px;padding:8px 12px;color:#10271f;font:bold 14px Arial,sans-serif;background:#dcfa79;border:none;border-radius:8px;cursor:pointer}
+#aa-choice :focus-visible{outline:2px solid white;outline-offset:2px}
+.policy .container{max-width:760px;overflow-wrap:anywhere;font-size:17px;line-height:1.65}
+.policy h1{margin:16px 0}
+.policy h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.035em;line-height:1.17;margin:2em 0 .65em}
+.policy p,.policy ul{margin:1em 0}
+.policy ul{padding-left:1.25em}
+.policy li+li{margin-top:.5em}
+.policy dl{margin:1.5em 0}
+.policy dt{border-top:1px solid #ccd2c5;font-weight:bold;padding-top:.85em}
+.policy dd{margin:.25em 0 1em}
+.policy small{color:#5e6e64}
+.policy nav{display:grid;gap:.4em;background:#edece0;padding:20px;border-radius:12px;margin-top:24px}
+.policy a{text-underline-offset:3px}
