@@ -535,7 +535,21 @@ h2,.section-top h2,.statement h2{font-weight:700}
 .footer .brand-symbol{width:56px;height:33px}
 @media(min-width:1051px){.brand-name br{display:none}.brand-name{word-spacing:.18em}}
 @media(max-width:760px){.footer .brand-symbol{width:45px;height:27px}}
-</style>
+
+.legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;font-size:13px;line-height:1.4}
+.legal-links a{display:flex;align-items:center;min-height:44px}
+.footer a:hover,.legal-links a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer .legal-links{margin-top:12px;color:var(--paper)}
+.contact-form>p,.contact-form .form-note{font:14px/1.45 var(--sans);color:#45574c}
+.contact-form a{text-decoration:underline;text-underline-offset:3px}
+.contact-form .field{min-width:0}
+.contact-form label{font-size:11px;color:var(--ink)}
+.contact-form button:disabled{opacity:.7;cursor:wait}
+.contact-form [role=status]:not(:empty){margin:16px 0 0;font-weight:bold;color:var(--ink)}
+.contact-form [hidden]{display:none}
+.contact-form .trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:480px){.contact-form{padding:21px}.contact-form .form-row{grid-template-columns:1fr}.contact-form .btn{white-space:normal}.contact h2{font-size:12vw}}
+.footer-right a{display:inline-flex;align-items:center;min-height:44px}.footer-right{gap:4px 24px}.footer .legal-links{gap:4px 24px}</style>
 </head>
 <body>
   <header class="site-header" id="top">
@@ -784,13 +798,13 @@ h2,.section-top h2,.statement h2{font-weight:700}
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact-grid">
         <div class="reveal reveal-left"><div class="eyebrow"><span class="dot" style="background:#405b24"></span> Start the conversation</div><h2 id="contact-title">Let's build<br>what <em>brings</em><br>the business.</h2><p>Tell us a little about your business and the acquisition challenge you want solved. We'll discuss the right service scope and where to start.</p></div>
-        <form class="contact-form reveal reveal-right reveal-scale" id="consultForm">
-          <h3>Request an acquisition conversation</h3><p>Start with a short introduction. Your email application will open with your enquiry ready to send.</p>
-          <div class="form-row"><div class="field"><label for="contactName">Your name *</label><input required name="name" id="contactName" autocomplete="name" placeholder="Full name"></div><div class="field"><label for="contactEmail">Email address *</label><input required type="email" name="email" id="contactEmail" autocomplete="email" placeholder="you@company.com"></div></div>
-          <div class="field"><label for="contactBusiness">Business / website</label><input name="business" id="contactBusiness" placeholder="Your business name or website"></div>
-          <div class="field"><label for="contactChallenge">What are you looking to improve? *</label><textarea name="challenge" id="contactChallenge" required placeholder="Tell us about your service business and your acquisition goals..."></textarea></div>
-          <button type="submit" class="btn btn-dark form-submit">Prepare my enquiry <span class="arrow">↗</span></button>
-          <p class="form-note">No information is sent automatically. Clicking the button opens your email app, where you can review and send your message.</p>
+        <form class="contact-form reveal reveal-right reveal-scale" id="consultForm" method="post">
+          <h3>Request an acquisition conversation</h3><p>Tell us what you’d like to achieve. We’ll reply by email.</p>
+          <div class="form-row"><div class="field"><label for="contactName">Your name *</label><input required name="name" maxlength="100" id="contactName" autocomplete="name" placeholder="Full name"></div><div class="field"><label for="contactEmail">Email address *</label><input required type="email" name="email" maxlength="254" id="contactEmail" autocomplete="email" placeholder="you@company.com"></div></div>
+          <div class="field"><label for="contactBusiness">Business / website</label><input name="business" maxlength="180" id="contactBusiness" placeholder="Your business name or website"></div>
+          <div class="field"><label for="contactChallenge">What are you looking to improve? *</label><textarea name="challenge" maxlength="3000" id="contactChallenge" required placeholder="Tell us about your service business and your acquisition goals..."></textarea></div>
+          <label class="trap" aria-hidden="true">Leave blank<input name="website_confirm" tabindex="-1" autocomplete="off"></label><button type="submit" class="btn btn-dark form-submit">Send my enquiry <span class="arrow">↗</span></button>
+          <p class="form-note">We use these details to respond to your enquiry. <a href="/privacy-policy/">Privacy Policy</a></p><p role="status" aria-live="polite"></p><p hidden class="fallback"><a href="mailto:alex@attractacq.com">Open your email app</a> or email alex@attractacq.com.</p>
         </form>
       </div>
     </section>
@@ -801,7 +815,7 @@ h2,.section-top h2,.statement h2{font-weight:700}
       <div class="footer-top"><a class="brand" href="#home"><span class="brand-symbol" aria-hidden="true">AA</span><span class="brand-name">ATTRACT <br>ACQUISITION<small>Customer acquisition infrastructure</small></span></a><div class="footer-right"><a href="#infrastructure">Infrastructure</a><a href="#services">The service</a><a href="#delivery">Delivery</a><a href="#faq">FAQs</a><a href="mailto:alex@attractacq.com">Email our team ↗</a></div></div>
       <div class="footer-bottom"><span>© <span id="copyrightYear">2026</span> Attract Acquisition. All rights reserved.</span><span>Strategy-led. Human-managed. Infrastructure-powered.</span></div>
     </div>
-  </footer>
+  <div class="container"><nav class="legal-links" aria-label="Legal"><a href="/terms-and-conditions/">Terms and Conditions</a><a href="/privacy-policy/">Privacy Policy</a><a href="/cookie-policy/">Cookie Policy</a></nav></div></footer>
   <script>
     (() => {
       const stages = [
@@ -848,15 +862,6 @@ h2,.section-top h2,.statement h2{font-weight:700}
       menuBtn.addEventListener('click',()=>{const isOpen=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(isOpen));menuBtn.setAttribute('aria-label',isOpen?'Close navigation menu':'Open navigation menu');menuBtn.textContent=isOpen?'×':'☰';});
       navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open navigation menu');menuBtn.textContent='☰';}));
       document.getElementById('copyrightYear').textContent=String(new Date().getFullYear());
-      const form=document.getElementById('consultForm');
-      form.addEventListener('submit',event=>{
-        event.preventDefault(); if(!form.reportValidity())return;
-        const data=new FormData(form);
-        const name=String(data.get('name')||'').trim(),email=String(data.get('email')||'').trim(),business=String(data.get('business')||'').trim(),challenge=String(data.get('challenge')||'').trim();
-        const subject=`Acquisition conversation — ${business||name}`;
-        const body=`Hello Attract Acquisition,\n\nI'd like to discuss your managed acquisition service.\n\nName: ${name}\nEmail: ${email}\nBusiness / website: ${business||'Not provided'}\n\nWhat we want to improve:\n${challenge}\n\nRegards,\n${name}`;
-        window.location.href=`mailto:alex@attractacq.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      });
       const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const activateReveal=el=>{
         el.classList.add('visible');
@@ -888,5 +893,5 @@ h2,.section-top h2,.statement h2{font-weight:700}
       }
     })();
   </script>
-</body>
+<script src="/assets/enquiry.js"></script></body>
 </html>
