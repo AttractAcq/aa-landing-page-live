@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; img-src https://*.google-analytics.com https://*.googletagmanager.com">
+  <title>AA Console analytics</title>
+  <style>body { min-height: 10000px; }</style>
+</head>
+<body>
+  <script>
+    (() => {
+      if (window.parent === window) return;
+
+      const origin = "https://console.attractacq.com";
+      const id = "G-TRG891XSW6";
+      const sections = {
+        landing: ["/landing", "Public landing"],
+        dashboard: ["/", "Agency dashboard"],
+        clients: ["/clients", "Clients"],
+        campaigns: ["/analytics/campaigns", "Campaign factory"],
+        "client-workspace": ["/analytics/client-workspace", "Client workspace"],
+        approvals: ["/approvals", "Approvals"],
+        operations: ["/operations", "Operations"],
+        team: ["/team", "Team"],
+        admin: ["/admin", "Admin"],
+        "client-portal": ["/analytics/client-portal", "Client portal"],
+        "employee-portal": ["/analytics/employee-portal", "Employee portal"],
+      };
+      let previousPage = "";
+      let started = false;
+
+      // The shared Google tag has a second destination. This frame does not
+      // authorize collection for that stream.
+      window["ga-disable-G-ZVS8Z8M9PQ"] = true;
+      window.dataLayer = [];
+      function gtag() { window.dataLayer.push(arguments); }
+
+      window.addEventListener("message", (event) => {
+        if (event.source !== window.parent || event.origin !== origin) return;
+        if (event.data?.type !== "aa-console-page-view" || typeof event.data.section !== "string") return;
+        if (!Object.hasOwn(sections, event.data.section)) return;
+
+        const [path, title] = sections[event.data.section];
+        const location = origin + path;
+        if (!started) {
+          started = true;
+          gtag("js", new Date());
+          gtag("config", id, {
+            send_page_view: false,
+            cookie_prefix: "aa_console",
+            allow_google_signals: false,
+            allow_ad_personalization_signals: false,
+            page_location: location,
+            page_referrer: "",
+            page_title: "AA Console · " + title,
+          });
+
+          const script = document.createElement("script");
+          script.async = true;
+          script.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+          document.head.appendChild(script);
+        }
+
+        gtag("event", "page_view", {
+          send_to: id,
+          page_location: location,
+          page_title: "AA Console · " + title,
+          page_referrer: previousPage,
+        });
+        previousPage = location;
+      });
+    })();
+  </script>
+</body>
+</html>
